@@ -1,0 +1,25 @@
+<div class="profiles-container">
+  <h2>Team Members <span class="count" *ngIf="profiles.length">({{ profiles.length }})</span></h2>
+
+  <div *ngIf="loading" class="loading">
+    <span class="spinner"></span> Loading profiles...
+  </div>
+
+  <div *ngIf="error" class="error">⚠️ {{ error }}</div>
+
+  <ul *ngIf="!loading && !error" class="profiles-list">
+    <li class="profile-row" *ngFor="let profile of profiles">
+      <div class="avatar">{{ getInitials(profile.fullName) }}</div>
+      <div class="profile-info">
+        <strong class="profile-name">{{ profile.fullName }}</strong>
+        <span class="profile-role">{{ profile.role }}</span>
+        <span class="profile-dept">{{ profile.department }}</span>
+      </div>
+      <a class="profile-email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && !error && profiles.length === 0" class="empty">
+    No profiles found. Run the seed script first.
+  </p>
+</div>
